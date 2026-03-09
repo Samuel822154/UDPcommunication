@@ -45,7 +45,7 @@ public class MainClient {
 
         } catch (UnknownHostException e) {  // DNS
             System.err.println("Errore DNS");
-        } catch (SocketException e) {       // dSocket...
+        } catch (SocketException e) {       // dSocket
             System.err.println("Errore Socket");
         } catch (IOException e) {
             System.err.println("Errore di I/O");

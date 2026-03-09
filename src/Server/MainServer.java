@@ -30,7 +30,7 @@ public class MainServer {
                 InetAddress clientAddress = inPacket.getAddress();
                 int clientPort = inPacket.getPort();
 
-                // si stampa il messaggio ricevuto (PAYLOAD)
+                // si stampa il messaggio ricevuto (PAYLOAD), l'offset è da dove parto
                 String messageIn = new String(inPacket.getData(), 0, inPacket.getLength());
                 System.out.println("SONO IL CLIENT " + clientAddress +
                         ":" + clientPort + " -> " + messageIn);
