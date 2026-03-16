@@ -23,7 +23,7 @@ public class MainServer {
                 // si crea un datagramma UDP in cui trasportare il buffer
                 DatagramPacket inPacket = new DatagramPacket(bufferIn, bufferIn.length);
 
-                // si ricevono i byte dal client - METODO BLOCCANTE
+                // si ricevono i byte dal client - METODO BLOCCANTE (rimane qui finchè non riceve)
                 dSocket.receive(inPacket);
 
                 // si recupera l'indirizzo IP e la porta UDP del client
@@ -35,14 +35,12 @@ public class MainServer {
                 System.out.println("SONO IL CLIENT " + clientAddress +
                         ":" + clientPort + " -> " + messageIn);
 
-                // si crea un oggetto Date con la data corrente
-                Date d = new Date();
-                // si crea il messaggio del server in uscita
-                String messageOut = d.toString();
+                // si rimanda al client il suo stesso messaggio (echo)
+                String messageOut = messageIn;
                 byte[] bufferOut = messageOut.getBytes();
 
                 // si crea un datagramma UDP di risposta e si invia al client
-                // 1. array di byte  2. lunghezza  3. IP client  4. porta client
+                // 1. array di byte  2. lunghezza  3. IP  4. porta
                 DatagramPacket outPacket = new DatagramPacket(
                         bufferOut, bufferOut.length, clientAddress, clientPort);
                 dSocket.send(outPacket);

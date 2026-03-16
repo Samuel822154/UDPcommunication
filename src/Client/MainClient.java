@@ -36,13 +36,13 @@ public class MainClient {
             // si estrae il messaggio (PAYLOAD) - inizio: 0, fine: getLength()
             String response = new String(inPacket.getData(), 0, inPacket.getLength());
             System.out.println("Il server ha inviato i dati!");
-            System.out.println("Data e ora del server: " + response);
+            System.out.println("Messaggio iniziale: " + response);
 
             // si chiude la comunicazione
             dSocket.close();
             System.out.println("Comunicazione chiusa!");
 
-        } catch (UnknownHostException e) {  // DNS
+        } catch (UnknownHostException e) {  // DNS (non trova il server)
             System.err.println("Errore DNS");
         } catch (SocketException e) {       // dSocket
             System.err.println("Errore Socket");
