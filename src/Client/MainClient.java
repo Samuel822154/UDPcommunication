@@ -8,8 +8,7 @@ public class MainClient {
         DatagramSocket dSocket = null;
         try {
             // si usa getLocalHost() se il server è sulla stessa macchina locale
-            // altrimenti si deve conoscere l'IP del server (es. 192.168.1.10)
-            // = "127.0.0.1" -> DNS locale -> localhost -> 127.0.0.1
+            // altrimenti si deve conoscere l'IP del server
             InetAddress serverAddress = InetAddress.getLocalHost();
             System.out.println("Indirizzo del server trovato!");
 
