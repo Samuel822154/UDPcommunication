@@ -16,7 +16,7 @@ public class MainClient {
             dSocket = new DatagramSocket();
 
             // si prepara il datagramma con i dati da inviare
-            // 1. array di byte  2. tutto  3. IP  4. porta
+            // 1. array di byte  2. lunghezza  3. IP  4. porta
             String message = "Ciao Server!";
             DatagramPacket outPacket = new DatagramPacket(
                     message.getBytes(), message.length(), serverAddress, 3000);
